@@ -27,6 +27,8 @@ renovate:
 
 .job:
   except:
+    refs:
+      - schedules
     variables:
       - $CI_SKIP_JOB_STAGE == $CI_JOB_STAGE
 
@@ -55,18 +57,11 @@ release-cruby:
     build_tag: "$CI_REGISTRY_IMAGE/builds/cruby:$CI_COMMIT_SHORT_SHA"
     release_tag: "$CI_REGISTRY_IMAGE:cruby-$CI_COMMIT_REF_NAME"
 
-integration-tests:
-  stage: test
-  extends: .trigger_downstream_pipeline
-  variables:
-    DOWNSTREAM_PROJECT: "papyri/papyri-docker"
-    DOWNSTREAM_BRANCH: "master"
-  allow_failure: true
-  # Might be annoying to have this run on every commit, but it is useful to have
-  when: manual
-
 deploy-okd:
   stage: deploy-okd
+  except:
+    refs:
+      - schedules
   tags:
     - deploy-okd
   when: manual
