@@ -6,8 +6,10 @@ include:
       - /templates/environments.gitlab-ci.yml
       - /templates/tag-release-version.gitlab-ci.yml
       - /templates/submodule-workflow.gitlab-ci.yml
+      - /templates/renovate.gitlab-ci.yml
 
 variables:
+  RENOVATE_SECURITY_ONLY: "true"
   COMMIT_MESSAGE: "Update submodule to latest commit"
   DOWNSTREAM_PROJECT: "papyri/papyri-docker"
   DOWNSTREAM_BRANCH: "master"
@@ -19,6 +21,9 @@ stages:
   - test
   - release
   - deploy-okd
+
+renovate:
+  stage: build
 
 .job:
   except:
