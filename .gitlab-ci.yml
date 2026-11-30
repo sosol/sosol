@@ -9,7 +9,6 @@ include:
       - /templates/renovate.gitlab-ci.yml
 
 variables:
-  RENOVATE_SECURITY_ONLY: "true"
   COMMIT_MESSAGE: "Update submodule to latest commit"
   DOWNSTREAM_PROJECT: "papyri/papyri-docker"
   DOWNSTREAM_BRANCH: "master"
@@ -29,6 +28,7 @@ renovate:
   except:
     refs:
       - schedules
+      - pipelines
     variables:
       - $CI_SKIP_JOB_STAGE == $CI_JOB_STAGE
 
@@ -62,6 +62,7 @@ deploy-okd:
   except:
     refs:
       - schedules
+      - pipelines
   tags:
     - deploy-okd
   when: manual
