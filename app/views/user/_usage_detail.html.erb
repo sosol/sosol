@@ -14,7 +14,7 @@
               <%= "(" + comment['id_title'] + ")  ".html_safe %>
             <% end %>
           <% end %>
-          <%= sanitize comment['comment'] %>
+          <%= sanitize(URI::DEFAULT_PARSER.unescape(comment['comment']).tr('+', ' ')) %>
           <%= comment['created_at'].to_formatted_s(:long) %>
         </span>
         <br>
