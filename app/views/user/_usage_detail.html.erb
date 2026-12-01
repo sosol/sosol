@@ -14,7 +14,7 @@
               <%= "(" + comment['id_title'] + ")  ".html_safe %>
             <% end %>
           <% end %>
-          <%= h comment['comment'] %>
+          <%= sanitize comment['comment'] %>
           <%= comment['created_at'].to_formatted_s(:long) %>
         </span>
         <br>
