@@ -340,7 +340,7 @@ GEM
       zeitwerk (~> 2.6)
     rainbow (3.1.1)
     rake (13.4.2)
-    rapporteur (3.10.0)
+    rapporteur (3.11.0)
       i18n (>= 0.6, < 2)
     rb-fsevent (0.11.2)
     rb-inotify (0.11.1)
