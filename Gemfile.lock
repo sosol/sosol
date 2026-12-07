@@ -31,7 +31,7 @@ GEM
       rails-dom-testing (~> 2.2)
       rails-html-sanitizer (~> 1.6)
       useragent (~> 0.16)
-    actionpack-page_caching (1.2.5)
+    actionpack-page_caching (1.2.6)
       actionpack (>= 4.0.0)
     actiontext (8.0.5.2)
       actionpack (= 8.0.5.2)
