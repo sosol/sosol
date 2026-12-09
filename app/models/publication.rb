@@ -699,7 +699,7 @@ class Publication < ApplicationRecord
       rescue ActiveRecord::RecordInvalid
         self.title += created_at.strftime(' (%Y/%m/%d-%H.%M.%S)')
         retry
-      rescue ActiveRecord::StatementInvalid, ActiveRecord::JDBCError => e
+      rescue ActiveRecord::StatementInvalid => e
         Rails.logger.warn(e.message)
         retries += 1
         if retries <= 3
@@ -1029,7 +1029,7 @@ class Publication < ApplicationRecord
           retries = 0
           begin
             finalizing_publication.save!
-          rescue ActiveRecord::StatementInvalid, ActiveRecord::JDBCError => e
+          rescue ActiveRecord::StatementInvalid => e
             Rails.logger.warn(e.message)
             retries += 1
             if retries <= 3
