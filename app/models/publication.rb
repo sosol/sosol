@@ -527,17 +527,13 @@ class Publication < ApplicationRecord
 
     unless recoverable_head.nil?
       matching_branch = similar_branches.detect do |similar_branch|
-        recoverable_head == owner.repository.jgit_repo.resolve(similar_branch).name
-      rescue Java::OrgEclipseJgitErrors::RevisionSyntaxException => e
-        false
+        recoverable_head == owner.repository.get_head(similar_branch)
       end
 
       return matching_branch if matching_branch.present?
 
       repository.branches.detect do |check_branch|
-        recoverable_head == owner.repository.jgit_repo.resolve(check_branch).name
-      rescue Java::OrgEclipseJgitErrors::RevisionSyntaxException => e
-        false
+        recoverable_head == owner.repository.get_head(check_branch)
       end
     end
   end
