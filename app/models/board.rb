@@ -48,7 +48,7 @@ class Board < ApplicationRecord
   end
 
   def cgit_actor
-    {name: title, email: Sosol::Application.config.site_email_from, time: Time.now}
+    {name: title, email: Mail::Address.new(Sosol::Application.config.site_email_from).address.to_s, time: Time.now}
   end
 
   after_create do |board|
